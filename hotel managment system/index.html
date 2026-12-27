@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Palace | Management Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="login-page" class="auth-container">
+        <div class="glass-card login-box">
+            <h1 class="royal-title">ROYAL <span>PALACE</span></h1>
+            <p style="color: #ff4d6d; margin-bottom: 20px; letter-spacing: 2px;">STAFF AUTHENTICATION</p>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Username (admin)" required>
+                <input type="password" id="password" placeholder="Password (1234)" required>
+                <button type="submit" class="btn-primary">ACCESS PORTAL</button>
+            </form>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="main-app" class="hidden">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="royal-title">RP</h2>
+                <p style="font-size: 0.7rem; color: var(--gold);">EST. 2026</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-target="dashboard-section">Dashboard</button>
+                <button class="nav-btn" data-target="rooms-section">Room Inventory</button>
+                <button class="nav-btn" data-target="bookings-section">New Booking</button>
+                <button class="nav-btn" data-target="records-section">Guest Records</button>
+                <button class="nav-btn ai-btn" data-target="ai-agent-section">Royal AI Concierge ✨</button>
+            </nav>
+            <button id="logout-btn" class="btn-logout">Exit System</button>
+        </aside>
+
+        <div class="main-container">
+            <header class="top-header">
+                <div class="welcome-box">
+                    Welcome, <span id="display-user">Sabnam</span>
+                </div>
+                <div class="time-box">
+                    <div id="live-clock">00:00:00</div>
+                    <div id="live-date">Loading Palace Time...</div>
+                </div>
+            </header>
+
+            <main class="content">
+                <section id="dashboard-section" class="app-section">
+                    <h2 class="section-title">Palace Analytics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card"><h3>Bookings (Today)</h3><p id="stat-day">0</p></div>
+                        <div class="stat-card"><h3>Monthly Volume</h3><p id="stat-month">0</p></div>
+                        <div class="stat-card highlight"><h3>Total Revenue</h3><p id="stat-revenue">₹0</p></div>
+                    </div>
+                    <div class="stats-grid" style="margin-top: 20px;">
+                        <div class="stat-card"><h3>Total Suites</h3><p id="stat-rooms">0</p></div>
+                        <div class="stat-card avail"><h3>Available</h3><p id="stat-avail">0</p></div>
+                        <div class="stat-card booked"><h3>Occupied</h3><p id="stat-booked">0</p></div>
+                    </div>
+                </section>
+
+                <section id="rooms-section" class="app-section hidden">
+                    <div class="flex-header">
+                        <h2>Suite Management</h2>
+                        <button class="btn-small" onclick="toggleModal('room-modal')">+ Add New Suite</button>
+                    </div>
+                    <div class="table-card">
+                        <table>
+                            <thead>
+                                <tr><th>No.</th><th>Category</th><th>Rate/Night</th><th>Status</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="room-list"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="bookings-section" class="app-section hidden">
+                    <div class="form-card">
+                        <h2>Reserve a Royal Suite</h2>
+                        <form id="booking-form">
+                            <input type="text" id="g-name" placeholder="Guest Full Name" required>
+                            <input type="tel" id="g-phone" placeholder="Contact Number" required>
+                            <select id="room-dropdown" required></select>
+                            <div class="row">
+                                <div><label>Check-In</label><input type="date" id="check-in" required></div>
+                                <div><label>Check-Out</label><input type="date" id="check-out" required></div>
+                            </div>
+                            <button type="submit" class="btn-primary">Confirm Reservation</button>
+                        </form>
+                    </div>
+                </section>
+
+                <section id="records-section" class="app-section hidden">
+                    <h2>Financial Records & Billing</h2>
+                    <div class="table-card">
+                        <table>
+                            <thead>
+                                <tr><th>Guest</th><th>Suite</th><th>Stay</th><th>Bill Amount</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="record-list"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="ai-agent-section" class="app-section hidden">
+                    <h2 class="section-title">Royal AI Concierge</h2>
+                    <div class="glass-card ai-wrapper">
+                        <div id="ai-chat-box" class="ai-display">
+                            <p class="ai-msg">👑 At your service, Sabnam. I can analyze revenue, room vacancy, or guest counts. What is your command?</p>
+                        </div>
+                        <div class="ai-controls">
+                            <input type="text" id="ai-query" placeholder="e.g., 'How much money did we make?' or 'Are there free rooms?'">
+                            <button onclick="askRoyalAI()" class="btn-primary" style="width: auto; padding: 0 40px;">ASK AI</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="room-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Add New Suite</h3>
+            <input type="text" id="r-num" placeholder="Suite Number">
+            <select id="r-type">
+                <option value="Classic">Classic Room</option>
+                <option value="Deluxe">Royal Deluxe</option>
+                <option value="Emperor Suite">Emperor Suite</option>
+            </select>
+            <input type="number" id="r-price" placeholder="Rate in ₹">
+            <button onclick="addRoom()" class="btn-primary">Save Suite</button>
+            <button onclick="toggleModal('room-modal')" class="btn-logout">Cancel</button>
+        </div>
+    </div>
+
+    <div id="invoice-modal" class="modal hidden">
+        <div class="modal-content invoice-paper">
+            <div id="printable-invoice">
+                <h1 class="royal-title dark">ROYAL <span>PALACE</span></h1>
+                <p style="text-align:center; font-weight: bold; text-transform: uppercase;">Official Billing Receipt</p>
+                <hr>
+                <div id="invoice-body"></div>
+            </div>
+            <div class="modal-actions no-print">
+                <button onclick="window.print()" class="btn-primary">Print Invoice</button>
+                <button onclick="toggleModal('invoice-modal')" class="btn-logout">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Kanban Board | Dark Maroon Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-box">
+            <h2 id="authTitle">Welcome to Pro-Flow</h2>
+            <div class="auth-inputs">
+                <input type="text" id="authName" placeholder="Username">
+                <input type="password" id="authPass" placeholder="Password">
+                <button id="authBtn" onclick="handleAuth()">Login</button>
+            </div>
+            <p id="authToggleText">New here? <span onclick="toggleAuthMode()">Create Account</span></p>
+        </div>
+    </div>
+
+    <div id="mainApp" class="main-layout" style="display: none;">
+        
+        <nav class="top-nav">
+            <div class="logo">Project Kanban <span>Board</span></div>
+            <div class="user-profile-top">
+                <span id="welcomeUserText">User</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="content-wrapper">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>TIMELINE</h3>
+                    <select id="monthFilter" onchange="renderTasks()">
+                        <option value="All">All Months</option>
+                        <option value="January">January</option><option value="February">February</option>
+                        <option value="March">March</option><option value="April">April</option>
+                        <option value="May">May</option><option value="June">June</option>
+                        <option value="July">July</option><option value="August">August</option>
+                        <option value="September">September</option><option value="October">October</option>
+                        <option value="November">November</option><option value="December">December</option>
+                    </select>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>TEAM MEMBERS</h3>
+                    <select id="assigneeFilter" onchange="renderTasks()">
+                        <option value="All">Everyone</option>
+                    </select>
+                </div>
+            </aside>
+
+            <div class="app-container">
+                <div class="input-bar">
+                    <input type="text" id="taskInput" placeholder="What needs to be done?">
+                    <input type="text" id="assigneeInput" placeholder="Assignee name">
+                    <button onclick="addTask()" class="add-btn">Create Task</button>
+                </div>
+
+                <main class="board">
+                    <div class="column" id="backlog" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <div class="column-header"><h3>Backlog</h3></div>
+                        <div class="task-list"></div>
+                    </div>
+                    <div class="column" id="todo" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <div class="column-header"><h3>To Do</h3></div>
+                        <div class="task-list"></div>
+                    </div>
+                    <div class="column" id="doing" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <div class="column-header"><h3>In Progress</h3></div>
+                        <div class="task-list"></div>
+                    </div>
+                    <div class="column" id="done" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <div class="column-header"><h3>Done</h3></div>
+                        <div class="task-list"></div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <div id="taskModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTaskTitle">Task Details</h2>
+            <p id="modalTaskAssignee" class="modal-assignee"></p>
+            <div class="comment-section">
+                <h4>Activity Log</h4>
+                <div id="commentList"></div>
+                <textarea id="commentInput" placeholder="Type an update..."></textarea>
+                <button onclick="addComment()" class="post-btn">Update Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
