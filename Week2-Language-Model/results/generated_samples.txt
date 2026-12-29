@@ -1,0 +1,33 @@
+CHARACTER-LEVEL TEXT GENERATOR
+==================================================
+
+PROJECT: SMALL BIGRAM LANGUAGE MODEL
+DEVICE: cpu
+VOCABULARY SIZE: 24
+
+BEFORE TRAINING
+--------------------------------------------------
+1. acag
+2. anodgbumsjbmc
+3. ahwvtjvhue
+4. atdckkyvi
+5. arpjhhpnkob
+
+AFTER TRAINING
+--------------------------------------------------
+1. as
+2. b
+3. chas
+4. der
+5. meman
+6. ranryanrolllo
+7. sa
+8. var
+9. ksoan
+10. naldahan
+
+GENERATION SUMMARY
+--------------------------------------------------
+Samples before training: 5
+Samples after training: 10
+Generation completed successfully!
